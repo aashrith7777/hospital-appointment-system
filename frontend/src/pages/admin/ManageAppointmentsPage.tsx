@@ -1,52 +1,110 @@
-import { useState } from "react";
-import type { Appointment } from "../../types/appointment";
-import { appointmentService } from "../../services/appointmentService";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+
 import Loader from "../../components/common/Loader";
+
+import type { Appointment } from "../../types/appointment";
+import type { Doctor } from "../../types/doctor";
+
+import { appointmentService } from "../../services/appointmentService";
+import { doctorService } from "../../services/doctorService";
 
 const ManageAppointmentsPage = () => {
 
+    const [doctorId, setDoctorId] = useState("");
+
     const [email, setEmail] = useState("");
+
+    const [doctors, setDoctors] = useState<Doctor[]>([]);
 
     const [appointments, setAppointments] = useState<Appointment[]>([]);
 
-    const [loading,setLoading] = useState(false);
+    const [loading, setLoading] = useState(false);
+
+    const [date, setDate] = useState(
+        new Date().toISOString().split("T")[0]
+    );
+
+    useEffect(() => {
+
+        loadDoctors();
+
+    }, []);
+
+    const loadDoctors = async () => {
+
+        try {
+
+            const response = await doctorService.getDoctors();
+
+            setDoctors(response.data);
+
+        }
+
+        catch {
+
+            toast.error("Unable to load doctors.");
+
+        }
+
+    };
+
     const searchAppointments = async () => {
 
-    if (!email) {
+        try {
 
-        toast.warning("Please enter patient email.");
+            setLoading(true);
 
-        return;
+            let response;
 
-    }
+            if (email.trim() !== "") {
 
-    try {
+                response =
+                    await appointmentService.getAppointments(
+                        email
+                    );
 
-        setLoading(true);
+            }
 
-        const response =
-            await appointmentService.getAppointments(email);
+            else {
 
-        setAppointments(response.data);
+                if (!doctorId) {
 
-    }
+                    toast.warning(
+                        "Please select a doctor."
+                    );
 
-    catch (error) {
+                    return;
 
-        console.error(error);
+                }
 
-        toast.error("Unable to load appointments.");
+                response =
+                    await appointmentService.getAppointmentsByDoctorAndDate(
+                        Number(doctorId),
+                        date
+                    );
 
-    }
+            }
 
-    finally {
+            setAppointments(response.data);
 
-        setLoading(false);
+        }
 
-    }
+        catch {
 
-};
+            toast.error(
+                "Unable to load appointments."
+            );
+
+        }
+
+        finally {
+
+            setLoading(false);
+
+        }
+
+    };
 
     const updateStatus = async (
 
@@ -62,12 +120,12 @@ const ManageAppointmentsPage = () => {
 
                 id,
 
-                {
+                { status }
 
-                    status
+            );
 
-                }
-
+            toast.success(
+                "Appointment Updated Successfully"
             );
 
             searchAppointments();
@@ -76,32 +134,57 @@ const ManageAppointmentsPage = () => {
 
         catch (error: any) {
 
-            toast.error(error.response?.data?.message || "Failed to update appointment.");
+            toast.error(
+
+                error.response?.data?.message ||
+
+                "Failed to update appointment."
+
+            );
 
         }
 
     };
+
     if (loading) {
 
-    return <Loader />;
+        return <Loader />;
 
-}
+    }
 
     return (
 
         <div className="container py-5">
 
-            <h2 className="mb-4">
+            <div className="mb-5">
 
-                Manage Appointments
+                <span className="section-tag">
 
-            </h2>
+                    ADMIN PANEL
 
-            <div className="row mb-5">
+                </span>
 
-                <div className="col-md-9">
+                <h2 className="section-title">
+
+                    Manage Appointments
+
+                </h2>
+
+                <p className="section-subtitle">
+
+                    Search by Patient Email or Doctor Schedule.
+
+                </p>
+
+            </div>
+
+            <div className="row g-3 mb-4">
+
+                <div className="col-lg-4">
 
                     <input
+
+                        type="email"
 
                         className="form-control"
 
@@ -110,14 +193,82 @@ const ManageAppointmentsPage = () => {
                         value={email}
 
                         onChange={(e) =>
+
                             setEmail(e.target.value)
+
                         }
 
                     />
 
                 </div>
 
-                <div className="col-md-3">
+                <div className="col-lg-3">
+
+                    <select
+
+                        className="form-select"
+
+                        value={doctorId}
+
+                        onChange={(e) =>
+
+                            setDoctorId(e.target.value)
+
+                        }
+
+                    >
+
+                        <option value="">
+
+                            Select Doctor
+
+                        </option>
+
+                        {
+
+                            doctors.map((doctor) => (
+
+                                <option
+
+                                    key={doctor.id}
+
+                                    value={doctor.id}
+
+                                >
+
+                                    Dr. {doctor.name}
+
+                                </option>
+
+                            ))
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <div className="col-lg-3">
+
+                    <input
+
+                        type="date"
+
+                        className="form-control"
+
+                        value={date}
+
+                        onChange={(e) =>
+
+                            setDate(e.target.value)
+
+                        }
+
+                    />
+
+                </div>
+
+                <div className="col-lg-2">
 
                     <button
 
@@ -135,121 +286,191 @@ const ManageAppointmentsPage = () => {
 
             </div>
 
-            <table className="table table-bordered">
+            <div className="alert alert-secondary mb-4">
 
-                <thead>
+                <strong>Search Options</strong>
 
-                    <tr>
+                <ul className="mb-0 mt-2">
 
-                        <th>Doctor</th>
+                    <li>
 
-                        <th>Date</th>
+                        Enter a <strong>Patient Email</strong> to view a patient's appointments.
 
-                        <th>Time</th>
+                    </li>
 
-                        <th>Status</th>
+                    <li>
 
-                        <th>Update</th>
+                        Or select a <strong>Doctor</strong> and <strong>Date</strong> to manage appointments.
 
-                    </tr>
+                    </li>
 
-                </thead>
+                </ul>
 
-                <tbody>
+            </div>
 
-                    {
+            {
 
-                        appointments.map(
+                appointments.length === 0 ? (
 
-                            appointment => (
+                    <div className="alert alert-info">
 
-                                <tr key={appointment.id}>
+                        No appointments found.
 
-                                    <td>
+                    </div>
 
-                                        {appointment.doctorName}
+                ) : (
 
-                                    </td>
+                    <div className="table-responsive">
 
-                                    <td>
+                        <table className="table table-hover align-middle">
 
-                                        {appointment.appointmentDate}
+                            <thead className="table-light">
 
-                                    </td>
+                                <tr>
 
-                                    <td>
+                                    <th>Patient</th>
 
-                                        {appointment.startTime}
+                                    <th>Email</th>
 
-                                    </td>
+                                    <th>Phone</th>
 
-                                    <td>
+                                    <th>Date</th>
 
-                                        {appointment.status}
+                                    <th>Time</th>
 
-                                    </td>
+                                    <th>Reason</th>
 
-                                    <td>
+                                    <th>Status</th>
 
-                                        <select
-
-                                            className="form-select"
-
-                                            value={appointment.status}
-
-                                            onChange={(e) =>
-
-                                                updateStatus(
-
-                                                    appointment.id,
-
-                                                    e.target.value
-
-                                                )
-
-                                            }
-
-                                        >
-
-                                            <option>
-
-                                                BOOKED
-
-                                            </option>
-
-                                            <option>
-
-                                                COMPLETED
-
-                                            </option>
-
-                                            <option>
-
-                                                CANCELLED
-
-                                            </option>
-
-                                            <option>
-
-                                                NO_SHOW
-
-                                            </option>
-
-                                        </select>
-
-                                    </td>
+                                    <th>Update</th>
 
                                 </tr>
 
-                            )
+                            </thead>
 
-                        )
+                            <tbody>
 
-                    }
+                                {
 
-                </tbody>
+                                    appointments.map((appointment) => (
 
-            </table>
+                                        <tr key={appointment.id}>
+
+                                            <td>
+
+                                                {appointment.patientName}
+
+                                            </td>
+
+                                            <td>
+
+                                                {appointment.patientEmail}
+
+                                            </td>
+
+                                            <td>
+
+                                                {appointment.patientPhone}
+
+                                            </td>
+
+                                            <td>
+
+                                                {appointment.appointmentDate}
+
+                                            </td>
+
+                                            <td>
+
+                                                {appointment.startTime}
+
+                                            </td>
+
+                                            <td>
+
+                                                {appointment.reason}
+
+                                            </td>
+
+                                            <td>
+
+                                                <span
+
+                                                    className={
+
+                                                        appointment.status === "BOOKED"
+
+                                                            ? "badge bg-primary"
+
+                                                            : appointment.status === "COMPLETED"
+
+                                                            ? "badge bg-success"
+
+                                                            : appointment.status === "CANCELLED"
+
+                                                            ? "badge bg-danger"
+
+                                                            : "badge bg-warning text-dark"
+
+                                                    }
+
+                                                >
+
+                                                    {appointment.status}
+
+                                                </span>
+
+                                            </td>
+
+                                            <td>
+
+                                                <select
+
+                                                    className="form-select"
+
+                                                    value={appointment.status}
+
+                                                    onChange={(e) =>
+
+                                                        updateStatus(
+
+                                                            appointment.id,
+
+                                                            e.target.value
+
+                                                        )
+
+                                                    }
+
+                                                >
+
+                                                    <option>BOOKED</option>
+
+                                                    <option>COMPLETED</option>
+
+                                                    <option>CANCELLED</option>
+
+                                                    <option>NO_SHOW</option>
+
+                                                </select>
+
+                                            </td>
+
+                                        </tr>
+
+                                    ))
+
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                )
+
+            }
 
         </div>
 

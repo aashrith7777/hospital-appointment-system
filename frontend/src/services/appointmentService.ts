@@ -5,12 +5,28 @@ import type {
 } from "../types/appointment";
 
 export const appointmentService = {
+    getAppointmentsByDoctorAndDate:(
 
+doctorId:number,
+
+date:string
+
+)=>
+
+appointmentApi.getAppointmentsByDoctorAndDate(
+
+doctorId,
+
+date
+
+),
     bookAppointment: (
         appointment: AppointmentRequest
     ) =>
         appointmentApi.bookAppointment(appointment),
+    getAppointmentsByDoctor:(doctorId:number)=>
 
+appointmentApi.getAppointmentsByDoctor(doctorId),
     getAppointments: (
         patientEmail: string
     ) =>

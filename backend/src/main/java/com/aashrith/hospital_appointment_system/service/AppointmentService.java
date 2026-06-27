@@ -43,7 +43,11 @@ public interface AppointmentService {
     List<AppointmentResponse> getAppointmentsByPatientEmail(
             String patientEmail
     );
-
+    List<AppointmentResponse> getAppointmentsByDoctorAndDate(
+        Long doctorId,
+        LocalDate appointmentDate
+);
+    
     List<AppointmentResponse> getAppointmentHistory(
             String patientEmail
     );

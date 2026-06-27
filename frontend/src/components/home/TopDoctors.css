@@ -1,40 +1,96 @@
+/* ===========================
+        TOP DOCTORS
+=========================== */
+
 .top-doctors{
 
-    background:#ffffff;
+    background:linear-gradient(180deg,#F8FBFE 0%,#FFFFFF 100%);
+
+    padding:100px 0;
+
+}
+
+.section-header{
+
+    text-align:center;
+
+    max-width:760px;
+
+    margin:0 auto 70px;
 
 }
 
 .section-tag{
 
-    display:inline-block;
+    display:inline-flex;
 
-    padding:8px 20px;
+    align-items:center;
+
+    justify-content:center;
+
+    padding:10px 22px;
 
     background:#EAF5FF;
 
-    color:var(--primary-color);
+    color:#0F6CBD;
 
-    border-radius:30px;
+    border-radius:50px;
 
-    font-weight:600;
+    font-size:14px;
 
-    margin-bottom:15px;
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
 
 }
 
+.section-title{
+
+    font-size:46px;
+
+    font-weight:800;
+
+    color:#0F172A;
+
+    margin-bottom:16px;
+
+    letter-spacing:-1px;
+
+}
+
+.section-subtitle{
+
+    font-size:18px;
+
+    color:#64748B;
+
+    line-height:1.8;
+
+}
+
+/* ===========================
+        CARD
+=========================== */
+
 .doctor-card{
 
-    background:white;
+    background:#fff;
 
-    border-radius:22px;
+    border-radius:24px;
 
     overflow:hidden;
 
-    box-shadow:var(--shadow-sm);
+    box-shadow:0 10px 30px rgba(15,23,42,.08);
 
     transition:.35s;
 
     height:100%;
+
+    border:1px solid #EEF2F7;
 
 }
 
@@ -42,13 +98,19 @@
 
     transform:translateY(-10px);
 
-    box-shadow:var(--shadow-lg);
+    box-shadow:0 22px 55px rgba(15,23,42,.14);
 
 }
+
+/* ===========================
+        IMAGE
+=========================== */
 
 .doctor-image{
 
     position:relative;
+
+    overflow:hidden;
 
 }
 
@@ -56,11 +118,23 @@
 
     width:100%;
 
-    height:260px;
+    height:300px;
 
     object-fit:cover;
 
+    transition:.4s;
+
 }
+
+.doctor-card:hover .doctor-image img{
+
+    transform:scale(1.08);
+
+}
+
+/* ===========================
+        STATUS
+=========================== */
 
 .available{
 
@@ -72,60 +146,172 @@
 
     background:#16A34A;
 
-    color:white;
+    color:#fff;
 
-    padding:8px 16px;
+    padding:8px 18px;
 
     border-radius:30px;
 
     font-size:13px;
 
-    font-weight:600;
+    font-weight:700;
+
+    box-shadow:0 8px 20px rgba(22,163,74,.28);
 
 }
 
+/* ===========================
+        CONTENT
+=========================== */
+
 .doctor-content{
 
-    padding:25px;
+    padding:28px;
 
 }
 
 .doctor-content h4{
 
+    font-size:24px;
+
+    font-weight:700;
+
     margin-bottom:8px;
+
+    color:#0F172A;
 
 }
 
 .specialization{
 
-    color:var(--primary-color);
+    color:#0F6CBD;
 
-    font-weight:600;
+    font-weight:700;
+
+    font-size:15px;
+
+    margin-bottom:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.4px;
+
+}
+
+.doctor-content p{
+
+    color:#64748B;
 
     margin-bottom:10px;
+
+    line-height:1.7;
 
 }
 
 .experience{
 
-    margin:18px 0;
+    display:inline-flex;
 
-    font-weight:600;
+    align-items:center;
 
-    color:#475569;
+    background:#F1F7FD;
+
+    color:#0F6CBD;
+
+    padding:8px 16px;
+
+    border-radius:40px;
+
+    font-weight:700;
+
+    margin:18px 0 22px;
 
 }
 
+/* ===========================
+        BUTTON
+=========================== */
+
 .doctor-buttons{
 
-    margin-top:20px;
+    margin-top:10px;
 
 }
 
 .doctor-buttons .secondary-btn{
 
-    display:block;
+    width:100%;
 
-    text-align:center;
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    border:1px solid #D8E4EF;
+
+    background:#fff;
+
+    color:#0F6CBD;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.doctor-buttons .secondary-btn:hover{
+
+    background:#0F6CBD;
+
+    color:#fff;
+
+    border-color:#0F6CBD;
+
+}
+
+/* ===========================
+        RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+    .section-title{
+
+        font-size:36px;
+
+    }
+
+    .doctor-image img{
+
+        height:260px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .top-doctors{
+
+        padding:70px 0;
+
+    }
+
+    .section-title{
+
+        font-size:30px;
+
+    }
+
+    .section-subtitle{
+
+        font-size:16px;
+
+    }
 
 }

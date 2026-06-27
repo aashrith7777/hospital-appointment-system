@@ -341,7 +341,7 @@ const DoctorForm = ({
 
             <button
 
-                className="btn btn-primary"
+                className="btn btn-primary px-5 py-2"
 
                 type="submit"
 

@@ -11,22 +11,43 @@ const DashboardPage = () => {
 
         <div className="container py-5">
 
-            <h1 className="fw-bold mb-5">
+            <div className="mb-5">
 
-                Admin Dashboard
+    <span className="section-tag">
 
-            </h1>
+        ADMIN PANEL
+
+    </span>
+
+    <h1 className="section-title">
+
+        Hospital Management Dashboard
+
+    </h1>
+
+    <p className="section-subtitle">
+
+        Manage doctors, appointments and hospital operations from one centralized dashboard.
+
+    </p>
+
+</div>
 
             <div className="row">
 
                 <div className="col-lg-4 mb-4">
 
-                    <div className="card shadow border-0 text-center p-4">
+                    <div
+    className="card border-0 text-center p-4"
+    style={{
+        borderRadius:"24px"
+    }}
+>
 
                         <FaUserMd
-                            size={55}
-                            color="#005BAB"
-                        />
+    size={64}
+    color="#0F6CBD"
+/>
 
                         <h3 className="mt-3">
 

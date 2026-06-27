@@ -6,6 +6,7 @@ import {
 } from "react-icons/fa";
 
 import "./Footer.css";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
 
@@ -35,29 +36,37 @@ const Footer = () => {
 
                         <div className="social-icons">
 
-                            <a href="#">
+                            <a
+    href="https://facebook.com"
+    target="_blank"
+    rel="noreferrer"
+>
+    <FaFacebookF />
+</a>
 
-                                <FaFacebookF />
+<a
+    href="https://instagram.com"
+    target="_blank"
+    rel="noreferrer"
+>
+    <FaInstagram />
+</a>
 
-                            </a>
+<a
+    href="https://twitter.com"
+    target="_blank"
+    rel="noreferrer"
+>
+    <FaTwitter />
+</a>
 
-                            <a href="#">
-
-                                <FaInstagram />
-
-                            </a>
-
-                            <a href="#">
-
-                                <FaTwitter />
-
-                            </a>
-
-                            <a href="#">
-
-                                <FaLinkedinIn />
-
-                            </a>
+<a
+    href="https://linkedin.com"
+    target="_blank"
+    rel="noreferrer"
+>
+    <FaLinkedinIn />
+</a>
 
                         </div>
 
@@ -65,77 +74,101 @@ const Footer = () => {
 
                     <div className="col-lg-2 col-md-4">
 
-                        <h5>
+                        <h5>Quick Links</h5>
 
-                            Quick Links
+<ul className="footer-links">
 
-                        </h5>
+    <li>
+        <Link to="/">Home</Link>
+    </li>
 
-                        <ul>
+    <li>
+        <Link to="/doctors">Doctors</Link>
+    </li>
 
-                            <li>Home</li>
+    <li>
+        <Link to="/about">About Us</Link>
+    </li>
 
-                            <li>Doctors</li>
+    <li>
+        <Link to="/contact">Contact</Link>
+    </li>
 
-                            <li>Appointments</li>
+    <li>
+        <Link to="/faq">FAQ</Link>
+    </li>
 
-                            <li>Contact</li>
-
-                        </ul>
-
-                    </div>
-
-                    <div className="col-lg-3 col-md-4">
-
-                        <h5>
-
-                            Departments
-
-                        </h5>
-
-                        <ul>
-
-                            <li>Cardiology</li>
-
-                            <li>Neurology</li>
-
-                            <li>Orthopedics</li>
-
-                            <li>Dermatology</li>
-
-                        </ul>
+</ul>
 
                     </div>
 
                     <div className="col-lg-3 col-md-4">
 
-                        <h5>
+                        <h5>Departments</h5>
 
-                            Contact
+<ul className="footer-links">
 
-                        </h5>
+    <li>
+        <Link to="/doctors?specialization=CARDIOLOGY">
+            Cardiology
+        </Link>
+    </li>
 
-                        <ul>
+    <li>
+        <Link to="/doctors?specialization=NEUROLOGY">
+            Neurology
+        </Link>
+    </li>
 
-                            <li>
+    <li>
+        <Link to="/doctors?specialization=ORTHOPEDICS">
+            Orthopedics
+        </Link>
+    </li>
 
-                                📍 Hyderabad, India
+    <li>
+        <Link to="/doctors?specialization=DERMATOLOGY">
+            Dermatology
+        </Link>
+    </li>
 
-                            </li>
+    <li>
+        <Link to="/doctors?specialization=GENERAL_MEDICINE">
+            General Medicine
+        </Link>
+    </li>
 
-                            <li>
+    <li>
+        <Link to="/doctors?specialization=ONCOLOGY">
+            Oncology
+        </Link>
+    </li>
 
-                                📞 +91 9876543210
+</ul>
 
-                            </li>
+                    </div>
 
-                            <li>
+                    <div className="col-lg-3 col-md-4">
 
-                                ✉ support@apollocare.com
+                        <h5>Contact</h5>
 
-                            </li>
+<ul className="footer-links">
 
-                        </ul>
+    <li>📍 Hyderabad, Telangana, India</li>
+
+    <li>
+        <a href="tel:+919876543210">
+            📞 +91 9876543210
+        </a>
+    </li>
+
+    <li>
+        <a href="mailto:support@apollocare.com">
+            ✉ support@apollocare.com
+        </a>
+    </li>
+
+</ul>
 
                     </div>
 

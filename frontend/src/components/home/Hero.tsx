@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
-import "./Hero.css";
 import {
-    FaArrowRight,
     FaCalendarCheck,
     FaPhoneAlt
 } from "react-icons/fa";
@@ -9,37 +7,26 @@ import {
 import "./Hero.css";
 
 const Hero = () => {
-
     return (
-
         <section className="hero">
-
             <div className="container">
-
                 <div className="row align-items-center">
 
                     <div className="col-lg-6">
 
                         <span className="hero-badge">
-
-                            Trusted Healthcare Platform
-
+                            Trusted Digital Healthcare Platform
                         </span>
 
                         <h1 className="hero-title">
-
-                            Your Health
-
-                            <span> Our Priority.</span>
-
+                            Book Doctor Appointments
+                            <span> Anytime, Anywhere.</span>
                         </h1>
 
                         <p className="hero-description">
-
-                            Book appointments with experienced specialists,
-                            access quality healthcare, and manage your
-                            medical visits from one secure platform.
-
+                            Find experienced specialists, explore doctor
+                            profiles, check availability, and securely book
+                            appointments through ApolloCare.
                         </p>
 
                         <div className="hero-buttons">
@@ -48,45 +35,27 @@ const Hero = () => {
                                 to="/doctors"
                                 className="primary-btn"
                             >
-
                                 <FaCalendarCheck />
-
-                                &nbsp; Book Appointment
-
+                                &nbsp; Find Doctors
                             </Link>
 
                             <a
                                 href="tel:+919876543210"
                                 className="secondary-btn"
                             >
-
                                 <FaPhoneAlt />
-
                                 &nbsp; Emergency
-
                             </a>
 
                         </div>
 
                         <div className="hero-features">
 
-                            <div>
+                            <div>✓ Online Appointment Booking</div>
 
-                                ✓ 24×7 Emergency
+                            <div>✓ Verified Specialists</div>
 
-                            </div>
-
-                            <div>
-
-                                ✓ Expert Doctors
-
-                            </div>
-
-                            <div>
-
-                                ✓ Online Consultation
-
-                            </div>
+                            <div>✓ Secure Patient Records</div>
 
                         </div>
 
@@ -97,26 +66,15 @@ const Hero = () => {
                         <div className="hero-image-card">
 
                             <img
-
                                 src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80"
-
-                                alt="Hospital"
-
+                                alt="ApolloCare Hospital"
                             />
 
                             <div className="floating-card">
 
-                                <h4>
+                                <h4>10,000+</h4>
 
-                                    10,000+
-
-                                </h4>
-
-                                <p>
-
-                                    Happy Patients
-
-                                </p>
+                                <p>Happy Patients</p>
 
                             </div>
 
@@ -125,13 +83,9 @@ const Hero = () => {
                     </div>
 
                 </div>
-
             </div>
-
         </section>
-
     );
-
 };
 
 export default Hero;

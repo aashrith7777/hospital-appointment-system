@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import ScrollToTop from "../components/common/ScrollToTop";
 import MainLayout from "../components/layout/MainLayout";
 
 import HomePage from "../pages/HomePage";
@@ -7,21 +7,37 @@ import DoctorsPage from "../pages/DoctorsPage";
 import DoctorDetailsPage from "../pages/DoctorDetailsPage";
 import BookAppointmentPage from "../pages/BookAppointmentPage";
 import MyAppointmentsPage from "../pages/MyAppointmentsPage";
-import NotFoundPage from "../pages/NotFoundPage";
+
+import AboutPage from "../pages/AboutPage";
+import ContactPage from "../pages/ContactPage";
+import FAQPage from "../pages/FAQPage";
+
+import LoginPage from "../pages/LoginPage";
+import RegisterPage from "../pages/RegisterPage";
 
 import DashboardPage from "../pages/admin/DashboardPage";
 import ManageDoctorsPage from "../pages/admin/ManageDoctorsPage";
 import ManageAppointmentsPage from "../pages/admin/ManageAppointmentsPage";
+import ProtectedRoute from "../routes/ProtectedRoute";
+import NotFoundPage from "../pages/NotFoundPage";
 
 const AppRouter = () => {
-    return (
-        <BrowserRouter>
 
+    return (
+
+        <BrowserRouter>
+            <ScrollToTop />
             <Routes>
 
-                <Route path="/" element={<MainLayout />}>
+                <Route
+                    path="/"
+                    element={<MainLayout />}
+                >
 
-                    <Route index element={<HomePage />} />
+                    <Route
+                        index
+                        element={<HomePage />}
+                    />
 
                     <Route
                         path="doctors"
@@ -34,29 +50,74 @@ const AppRouter = () => {
                     />
 
                     <Route
-                        path="book"
-                        element={<BookAppointmentPage />}
+                        path="about"
+                        element={<AboutPage />}
                     />
 
                     <Route
-                        path="my-appointments"
-                        element={<MyAppointmentsPage />}
+                        path="contact"
+                        element={<ContactPage />}
                     />
 
                     <Route
-                        path="admin/dashboard"
-                        element={<DashboardPage />}
+                        path="faq"
+                        element={<FAQPage />}
                     />
 
                     <Route
-                        path="admin/doctors"
-                        element={<ManageDoctorsPage />}
+                        path="login"
+                        element={<LoginPage />}
                     />
 
                     <Route
-                        path="admin/appointments"
-                        element={<ManageAppointmentsPage />}
+                        path="register"
+                        element={<RegisterPage />}
                     />
+
+                    <Route
+    path="book"
+    element={
+        <ProtectedRoute>
+            <BookAppointmentPage />
+        </ProtectedRoute>
+    }
+/>
+
+<Route
+    path="my-appointments"
+    element={
+        <ProtectedRoute>
+            <MyAppointmentsPage />
+        </ProtectedRoute>
+    }
+/>
+
+<Route
+    path="admin/dashboard"
+    element={
+        <ProtectedRoute role="ROLE_ADMIN">
+            <DashboardPage />
+        </ProtectedRoute>
+    }
+/>
+
+<Route
+    path="admin/doctors"
+    element={
+        <ProtectedRoute role="ROLE_ADMIN">
+            <ManageDoctorsPage />
+        </ProtectedRoute>
+    }
+/>
+
+<Route
+    path="admin/appointments"
+    element={
+        <ProtectedRoute role="ROLE_ADMIN">
+            <ManageAppointmentsPage />
+        </ProtectedRoute>
+    }
+/>
 
                     <Route
                         path="*"
@@ -66,9 +127,12 @@ const AppRouter = () => {
                 </Route>
 
             </Routes>
+            
 
         </BrowserRouter>
+
     );
+
 };
 
 export default AppRouter;

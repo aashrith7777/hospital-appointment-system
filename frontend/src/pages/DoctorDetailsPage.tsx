@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
+import Loader from "../components/common/Loader";
+import { doctorService } from "../services/doctorService";
+
 import type { Doctor } from "../types/doctor";
 import type { Slot } from "../types/slot";
-import { doctorService } from "../services/doctorService";
-import Loader from "../components/common/Loader";
 
 const DoctorDetailsPage = () => {
 
@@ -18,6 +20,10 @@ const DoctorDetailsPage = () => {
     const [date, setDate] = useState("");
 
     const [loading, setLoading] = useState(true);
+
+    const [slotLoading, setSlotLoading] = useState(false);
+
+    const [error, setError] = useState("");
 
     useEffect(() => {
 
@@ -39,15 +45,17 @@ const DoctorDetailsPage = () => {
 
         try {
 
-            const response =
+            setLoading(true);
 
-                await doctorService.getDoctorById(Number(id));
+            const response = await doctorService.getDoctorById(Number(id));
 
             setDoctor(response.data);
 
-        }
+        } catch {
 
-        finally {
+            setError("Unable to load doctor details.");
+
+        } finally {
 
             setLoading(false);
 
@@ -57,47 +65,96 @@ const DoctorDetailsPage = () => {
 
     const loadSlots = async () => {
 
-        const response =
+        try {
 
-            await doctorService.getAvailableSlots(
+            setSlotLoading(true);
 
+            const response = await doctorService.getAvailableSlots(
                 Number(id),
-
                 date
-
             );
 
-        setSlots(response.data);
+            setSlots(response.data);
+
+        } catch {
+
+            setSlots([]);
+
+        } finally {
+
+            setSlotLoading(false);
+
+        }
 
     };
 
-    if (loading)
+    if (loading) {
 
         return <Loader />;
 
-    if (!doctor)
+    }
+
+    if (error) {
 
         return (
 
             <div className="container py-5">
 
-                Doctor Not Found
+                <div className="alert alert-danger">
+
+                    {error}
+
+                </div>
 
             </div>
 
         );
 
+    }
+
+    if (!doctor) {
+
+        return (
+
+            <div className="container py-5">
+
+                <div className="alert alert-warning">
+
+                    Doctor not found.
+
+                </div>
+
+            </div>
+
+        );
+
+    }
+
     return (
 
         <div className="container py-5">
 
-            <div className="card shadow">
+            <div
+    className="card"
+    style={{
+        borderRadius: "24px",
+        padding: "20px"
+    }}
+>
 
                 <div className="card-body">
 
-                    <h2>{doctor.name}</h2>
+                    <h2 className="fw-bold mb-3">
 
-                    <p>{doctor.specialization}</p>
+    {doctor.name}
+
+</h2>
+
+                    <p className="text-primary fw-semibold">
+
+                        {doctor.specialization}
+
+                    </p>
 
                     <p>{doctor.qualification}</p>
 
@@ -105,9 +162,13 @@ const DoctorDetailsPage = () => {
 
                     <p>
 
+                        Working Hours :
+
+                        {" "}
+
                         {doctor.workStart}
 
-                        -
+                        {" - "}
 
                         {doctor.workEnd}
 
@@ -118,6 +179,12 @@ const DoctorDetailsPage = () => {
             </div>
 
             <div className="mt-4">
+
+                <label className="form-label fw-semibold">
+
+                    Select Appointment Date
+
+                </label>
 
                 <input
 
@@ -139,13 +206,23 @@ const DoctorDetailsPage = () => {
 
             </div>
 
-            <div className="row mt-4">
+            {slotLoading && (
 
-                {
+                <div className="text-center mt-4">
 
-                    slots.map(
+                    <h5>Loading available slots...</h5>
 
-                        slot => (
+                </div>
+
+            )}
+
+            {!slotLoading && (
+
+                <div className="row mt-4">
+
+                    {
+
+                        slots.map((slot) => (
 
                             <div
 
@@ -157,7 +234,7 @@ const DoctorDetailsPage = () => {
 
                                 <button
 
-                                    className="btn btn-outline-primary w-100"
+                                    className="btn btn-primary w-100 py-3"
 
                                     onClick={() =>
 
@@ -187,17 +264,41 @@ const DoctorDetailsPage = () => {
 
                                     {slot.startTime}
 
+                                    <br />
+
+                                    <small>
+
+                                        Book Appointment
+
+                                    </small>
+
                                 </button>
+
+                            </div>
+
+                        ))
+
+                    }
+
+                    {
+
+                        date &&
+
+                        slots.length === 0 && (
+
+                            <div className="alert alert-warning mt-3">
+
+                                No appointment slots are available for the selected date.
 
                             </div>
 
                         )
 
-                    )
+                    }
 
-                }
+                </div>
 
-            </div>
+            )}
 
         </div>
 

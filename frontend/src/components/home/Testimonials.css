@@ -1,0 +1,71 @@
+.testimonials-section{
+
+    background:linear-gradient(180deg,#F8FBFE,#FFFFFF);
+
+    padding:100px 0;
+
+}
+
+.testimonial-card{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    padding:38px;
+
+    border:1px solid #EEF2F7;
+
+    box-shadow:0 10px 28px rgba(15,23,42,.06);
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.testimonial-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 24px 60px rgba(15,23,42,.12);
+
+}
+
+.quote-icon{
+
+    font-size:40px;
+
+    color:#0F6CBD;
+
+    margin-bottom:24px;
+
+}
+
+.rating{
+
+    margin:22px 0;
+
+}
+
+.rating svg{
+
+    color:#FBBF24;
+
+    margin-right:4px;
+
+}
+
+.testimonial-card h5{
+
+    margin-top:20px;
+
+    font-weight:700;
+
+}
+
+.testimonial-card span{
+
+    color:#64748B;
+
+}

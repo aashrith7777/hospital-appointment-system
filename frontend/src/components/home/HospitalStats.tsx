@@ -1,111 +1,70 @@
 import {
+    FaAward,
     FaHospital,
     FaUserMd,
-    FaUsers,
-    FaAward
+    FaUsers
 } from "react-icons/fa";
 
 import "./HospitalStats.css";
 
-const stats = [
+interface Stat {
+    icon: React.ReactNode;
+    number: string;
+    label: string;
+}
 
+const stats: Stat[] = [
     {
-
-        icon:<FaUserMd/>,
-
-        number:"50+",
-
-        label:"Expert Doctors"
-
+        icon: <FaUserMd />,
+        number: "50+",
+        label: "Expert Doctors"
     },
-
     {
-
-        icon:<FaHospital/>,
-
-        number:"20+",
-
-        label:"Departments"
-
+        icon: <FaHospital />,
+        number: "20+",
+        label: "Specializations"
     },
-
     {
-
-        icon:<FaUsers/>,
-
-        number:"10,000+",
-
-        label:"Happy Patients"
-
+        icon: <FaUsers />,
+        number: "10,000+",
+        label: "Happy Patients"
     },
-
     {
-
-        icon:<FaAward/>,
-
-        number:"15+",
-
-        label:"Years Experience"
-
+        icon: <FaAward />,
+        number: "15+",
+        label: "Years of Excellence"
     }
-
 ];
 
-const HospitalStats=()=>{
-
-    return(
-
+const HospitalStats = () => {
+    return (
         <section className="hospital-stats">
-
             <div className="container">
-
                 <div className="row">
 
-                    {
+                    {stats.map((stat) => (
+                        <div
+                            key={stat.label}
+                            className="col-lg-3 col-md-6 mb-4"
+                        >
+                            <div className="stat-card">
 
-                        stats.map((item,index)=>(
-
-                            <div
-                                key={index}
-                                className="col-lg-3 col-md-6 mb-4"
-                            >
-
-                                <div className="stat-card">
-
-                                    <div className="stat-icon">
-
-                                        {item.icon}
-
-                                    </div>
-
-                                    <h2>
-
-                                        {item.number}
-
-                                    </h2>
-
-                                    <p>
-
-                                        {item.label}
-
-                                    </p>
-
+                                <div className="stat-icon">
+                                    {stat.icon}
                                 </div>
 
+                                <h2>{stat.number}</h2>
+
+                                <p>{stat.label}</p>
+
                             </div>
-
-                        ))
-
-                    }
+                        </div>
+                    ))}
 
                 </div>
-
             </div>
-
         </section>
-
     );
-
 };
 
 export default HospitalStats;

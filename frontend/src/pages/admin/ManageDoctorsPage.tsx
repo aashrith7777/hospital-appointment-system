@@ -104,7 +104,21 @@ const ManageDoctorsPage = () => {
 
             <div className="d-flex justify-content-between align-items-center mb-4">
 
-                <h2>Manage Doctors</h2>
+                <div>
+
+<h2 className="fw-bold">
+
+Doctor Management
+
+</h2>
+
+<p className="text-muted">
+
+Add, edit and manage hospital specialists.
+
+</p>
+
+</div>
 
                 <button
                     className="btn btn-primary"
@@ -141,9 +155,11 @@ const ManageDoctorsPage = () => {
 
             )}
 
-            <table className="table table-hover">
+<div className="table-responsive">
 
-                <thead className="table-primary">
+<table className="table table-hover align-middle">
+
+                <thead className="table-light">
 
                     <tr>
 
@@ -174,7 +190,7 @@ const ManageDoctorsPage = () => {
                             <td>
 
                                 <button
-                                    className="btn btn-warning btn-sm me-2"
+                                    className="btn btn-outline-primary btn-sm me-2"
                                     onClick={() => {
                                         setEditingDoctor(doctor);
                                         setShowForm(true);
@@ -184,7 +200,7 @@ const ManageDoctorsPage = () => {
                                 </button>
 
                                 <button
-                                    className="btn btn-danger btn-sm"
+                                    className="btn btn-outline-danger btn-sm"
                                     onClick={() => deleteDoctor(doctor.id)}
                                 >
                                     Delete
@@ -199,6 +215,7 @@ const ManageDoctorsPage = () => {
                 </tbody>
 
             </table>
+            </div>
 
         </div>
 

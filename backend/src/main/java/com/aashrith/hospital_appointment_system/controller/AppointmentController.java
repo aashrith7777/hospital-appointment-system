@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -166,5 +167,29 @@ public class AppointmentController {
         );
 
     }
+    
+
+
+@GetMapping("/doctor/{doctorId}/date")
+
+public List<AppointmentResponse> getAppointmentsByDoctorAndDate(
+
+        @PathVariable Long doctorId,
+
+        @RequestParam LocalDate date
+
+){
+
+    return appointmentService
+
+            .getAppointmentsByDoctorAndDate(
+
+                    doctorId,
+
+                    date
+
+            );
+
+}
 
 }

@@ -1,27 +1,38 @@
-import { useState } from "react";
+import { useState,useEffect} from "react";
 import { appointmentService } from "../services/appointmentService";
 import type { Appointment } from "../types/appointment";
 import { toast } from "react-toastify";
+import { useAuth } from "../hooks/useAuth";
 const MyAppointmentsPage = () => {
 
-    const [email, setEmail] = useState("");
-
     const [appointments, setAppointments] = useState<Appointment[]>([]);
-
+    
     const [searched, setSearched] = useState(false);
+
+    const { user } = useAuth();
+    const email = user?.email || "";
+    useEffect(() => {
+
+    if (email) {
+
+        loadAppointments();
+
+    }
+
+}, [email]);
 
     const loadAppointments = async () => {
 
         if (!email) {
 
-            toast.warning("Please enter patient email.");
+            
 
             return;
 
         }
 
         try {
-
+            console.log("Searching email:", email);
             const response =
                 await appointmentService.getAppointments(email);
 
@@ -85,45 +96,17 @@ const MyAppointmentsPage = () => {
 
                 <div className="card-body">
 
-                    <div className="row">
+                    <div className="alert alert-primary mb-4">
 
-                        <div className="col-md-9">
+    Showing appointments for
 
-                            <input
+    <strong>
 
-                                type="email"
+        {" "}{email}
 
-                                className="form-control"
+    </strong>
 
-                                placeholder="Enter your email"
-
-                                value={email}
-
-                                onChange={(e) =>
-                                    setEmail(e.target.value)
-                                }
-
-                            />
-
-                        </div>
-
-                        <div className="col-md-3">
-
-                            <button
-
-                                className="btn btn-primary w-100"
-
-                                onClick={loadAppointments}
-
-                            >
-
-                                Search
-
-                            </button>
-
-                        </div>
-
-                    </div>
+</div>
 
                 </div>
 

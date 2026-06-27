@@ -1,8 +1,21 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
 
 import "./Navbar.css";
 
 const Navbar = () => {
+
+    const { user, isAuthenticated, logout } = useAuth();
+
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+
+        logout();
+
+        navigate("/");
+
+    };
 
     return (
 
@@ -13,11 +26,8 @@ const Navbar = () => {
                 <div className="navbar-wrapper">
 
                     <Link
-
                         to="/"
-
                         className="brand"
-
                     >
 
                         <div className="brand-logo">
@@ -28,11 +38,7 @@ const Navbar = () => {
 
                         <div>
 
-                            <h3>
-
-                                ApolloCare
-
-                            </h3>
+                            <h3>ApolloCare</h3>
 
                             <small>
 
@@ -47,98 +53,136 @@ const Navbar = () => {
                     <div className="nav-menu">
 
                         <NavLink
-
                             to="/"
-
                             className={({ isActive }) =>
-
-                                isActive
-
-                                    ? "active-link"
-
-                                    : ""
-
+                                isActive ? "active-link" : ""
                             }
-
                         >
-
                             Home
-
                         </NavLink>
 
                         <NavLink
-
                             to="/doctors"
-
                             className={({ isActive }) =>
-
-                                isActive
-
-                                    ? "active-link"
-
-                                    : ""
-
+                                isActive ? "active-link" : ""
                             }
-
                         >
-
                             Doctors
-
                         </NavLink>
 
                         <NavLink
-
-                            to="/my-appointments"
-
+                            to="/about"
                             className={({ isActive }) =>
-
-                                isActive
-
-                                    ? "active-link"
-
-                                    : ""
-
+                                isActive ? "active-link" : ""
                             }
-
                         >
-
-                            My Appointments
-
+                            About
                         </NavLink>
 
                         <NavLink
-
-                            to="/admin/dashboard"
-
+                            to="/faq"
                             className={({ isActive }) =>
-
-                                isActive
-
-                                    ? "active-link"
-
-                                    : ""
-
+                                isActive ? "active-link" : ""
                             }
-
                         >
-
-                            Admin
-
+                            FAQ
                         </NavLink>
+
+                        <NavLink
+                            to="/contact"
+                            className={({ isActive }) =>
+                                isActive ? "active-link" : ""
+                            }
+                        >
+                            Contact
+                        </NavLink>
+
+                        {isAuthenticated && user?.role === "ROLE_PATIENT" && (
+
+                            <NavLink
+                                to="/my-appointments"
+                                className={({ isActive }) =>
+                                    isActive ? "active-link" : ""
+                                }
+                            >
+                                My Appointments
+                            </NavLink>
+
+                        )}
+
+                        {isAuthenticated && user?.role === "ROLE_ADMIN" && (
+
+                            <NavLink
+                                to="/admin/dashboard"
+                                className={({ isActive }) =>
+                                    isActive ? "active-link" : ""
+                                }
+                            >
+                                Dashboard
+                            </NavLink>
+
+                        )}
 
                     </div>
 
-                    <Link
+                    <div className="navbar-actions">
 
-                        to="/book"
+                        {!isAuthenticated ? (
 
-                        className="appointment-button"
+                            <>
 
-                    >
+                                <Link
+                                    to="/login"
+                                    className="login-button"
+                                >
+                                    Login
+                                </Link>
 
-                        Book Appointment
+                                <Link
+                                    to="/register"
+                                    className="appointment-button"
+                                >
+                                    Register
+                                </Link>
 
-                    </Link>
+                            </>
+
+                        ) : (
+
+                            <>
+
+                                <span
+                                    style={{
+                                        fontWeight: 600,
+                                        marginRight: "15px"
+                                    }}
+                                >
+                                    {user?.fullName}
+                                </span>
+
+                                {user?.role === "ROLE_PATIENT" && (
+
+                                    <Link
+                                        to="/doctors"
+                                        className="appointment-button"
+                                    >
+                                        Book Appointment
+                                    </Link>
+
+                                )}
+
+                                <button
+                                    className="login-button"
+                                    onClick={handleLogout}
+                                >
+                                    Logout
+                                </button>
+
+                            </>
+
+                        )}
+
+                    </div>
 
                 </div>
 

@@ -3,6 +3,8 @@ package com.aashrith.hospital_appointment_system.exception;
 import com.aashrith.hospital_appointment_system.dto.response.ApiErrorResponse;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +22,9 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     private ResponseEntity<ApiErrorResponse> buildResponse(
             HttpStatus status,
@@ -116,13 +121,9 @@ public class GlobalExceptionHandler {
     ) {
 
         String message = ex.getBindingResult()
-
                 .getFieldErrors()
-
                 .stream()
-
                 .map(FieldError::getDefaultMessage)
-
                 .collect(Collectors.joining(", "));
 
         return buildResponse(
@@ -141,7 +142,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "Invalid request body.",
+                "Invalid request body or enum value.",
                 request
         );
 
@@ -211,7 +212,7 @@ public class GlobalExceptionHandler {
 
         return buildResponse(
                 HttpStatus.UNAUTHORIZED,
-                "Invalid or expired token.",
+                "Invalid or expired authentication token.",
                 request
         );
 
@@ -237,11 +238,11 @@ public class GlobalExceptionHandler {
             HttpServletRequest request
     ) {
 
-        ex.printStackTrace();
+        log.error("Unhandled exception", ex);
 
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "An unexpected error occurred.",
+                "An unexpected server error occurred. Please try again later.",
                 request
         );
 

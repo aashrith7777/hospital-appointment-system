@@ -13,37 +13,62 @@ const DoctorFilter = ({
 
     return (
 
-        <select
-
-            className="form-select"
-
-            value={specialization}
-
-            onChange={(e) =>
-                setSpecialization(e.target.value)
-            }
-
+        <div
+            className="mx-auto"
+            style={{ maxWidth: "420px" }}
         >
 
-            <option value="">All Specializations</option>
+            <label
+                className="form-label fw-semibold mb-2"
+            >
 
-            <option value="CARDIOLOGY">Cardiology</option>
+                Select Specialization
 
-            <option value="NEUROLOGY">Neurology</option>
+            </label>
 
-            <option value="ORTHOPEDICS">Orthopedics</option>
+            <select
 
-            <option value="DERMATOLOGY">Dermatology</option>
+                className="form-select doctor-filter"
 
-            <option value="GENERAL_MEDICINE">
-                General Medicine
-            </option>
+                value={specialization}
 
-            <option value="ONCOLOGY">
-                Oncology
-            </option>
+                onChange={(e) =>
+                    setSpecialization(e.target.value)
+                }
 
-        </select>
+            >
+
+                <option value="">
+                    All Specializations
+                </option>
+
+                <option value="CARDIOLOGY">
+                    Cardiology
+                </option>
+
+                <option value="NEUROLOGY">
+                    Neurology
+                </option>
+
+                <option value="ORTHOPEDICS">
+                    Orthopedics
+                </option>
+
+                <option value="DERMATOLOGY">
+                    Dermatology
+                </option>
+
+                <option value="GENERAL_MEDICINE">
+                    General Medicine
+                </option>
+
+                <option value="ONCOLOGY">
+                    Oncology
+                </option>
+
+            </select>
+
+        </div>
 
     );
 

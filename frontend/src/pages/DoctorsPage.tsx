@@ -8,6 +8,9 @@ const DoctorsPage = () => {
 
     const [doctors, setDoctors] = useState<Doctor[]>([]);
     const [specialization, setSpecialization] = useState("");
+    const [loading, setLoading] = useState(true);
+
+    const [error, setError] = useState("");
 
     useEffect(() => {
         loadDoctors();
@@ -15,40 +18,106 @@ const DoctorsPage = () => {
 
     const loadDoctors = async () => {
 
-        try {
+    try {
 
-            const response =
-                await doctorService.getDoctors(
-                    specialization || undefined
-                );
+        setLoading(true);
 
-            setDoctors(response.data);
+        setError("");
 
-        } catch (error) {
+        const response =
+            await doctorService.getDoctors(
+                specialization || undefined
+            );
 
-            console.error(error);
+        setDoctors(response.data);
 
-        }
+    } catch {
 
-    };
+        setError("Unable to load doctors.");
+
+    } finally {
+
+        setLoading(false);
+
+    }
+
+};
+if (loading) {
+
+    return (
+
+        <div className="container py-5 text-center">
+
+            <h4>Loading doctors...</h4>
+
+        </div>
+
+    );
+
+}
+
+if (error) {
+
+    return (
+
+        <div className="container py-5 text-center text-danger">
+
+            {error}
+
+        </div>
+
+    );
+
+}
 
     return (
 
         <div className="container py-5">
 
-            <h2 className="fw-bold mb-4">
+            <div className="text-center mb-5">
 
-                Find Doctors
+    <span className="section-tag">
 
-            </h2>
+        OUR SPECIALISTS
 
-            <DoctorFilter
+    </span>
 
-                specialization={specialization}
+    <h2 className="section-title">
 
-                setSpecialization={setSpecialization}
+        Find the Right Specialist
 
-            />
+    </h2>
+
+    <p className="section-subtitle">
+
+        Experienced consultants across multiple specialties with convenient online appointment booking.
+
+    </p>
+
+</div>
+            
+            <div className="d-flex justify-content-center mb-5">
+
+    <DoctorFilter
+
+        specialization={specialization}
+
+        setSpecialization={setSpecialization}
+
+    />
+
+</div>
+            {
+    doctors.length === 0 && (
+
+        <div className="alert alert-info mt-4">
+
+            No doctors found.
+
+        </div>
+
+    )
+}
 
             <div className="row mt-4">
 

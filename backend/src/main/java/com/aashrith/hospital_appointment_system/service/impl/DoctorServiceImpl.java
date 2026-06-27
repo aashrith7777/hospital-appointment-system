@@ -181,29 +181,17 @@ public class DoctorServiceImpl implements DoctorService {
     // =====================================================
 
     @Override
-    public void deleteDoctor(
-            Long doctorId
-    ) {
+public void deleteDoctor(Long doctorId) {
 
-        Doctor doctor = doctorRepository
+    Doctor doctor = doctorRepository.findById(doctorId)
+            .orElseThrow(() ->
+                    new DoctorNotFoundException(
+                            "Doctor not found : " + doctorId
+                    )
+            );
 
-                .findById(doctorId)
-
-                .orElseThrow(() ->
-
-                        new DoctorNotFoundException(
-
-                                "Doctor not found : " + doctorId
-
-                        )
-
-                );
-
-        doctor.setActive(false);
-
-        doctorRepository.save(doctor);
-
-    }
+    doctorRepository.delete(doctor);
+}
 
     // =====================================================
     // GET ALL

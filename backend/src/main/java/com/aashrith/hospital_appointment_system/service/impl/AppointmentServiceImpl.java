@@ -46,7 +46,6 @@ public class AppointmentServiceImpl implements AppointmentService {
     private final DoctorRepository doctorRepository;
     private final AppointmentValidationService validationService;
     private final AppointmentLifeCycleService lifeCycleService;
-
     public AppointmentServiceImpl(
             AppointmentRepository appointmentRepository,
             DoctorRepository doctorRepository,
@@ -58,25 +57,48 @@ public class AppointmentServiceImpl implements AppointmentService {
         this.doctorRepository = doctorRepository;
         this.validationService = validationService;
         this.lifeCycleService = lifeCycleService;
-
+        
     }
     
 
 @Override
+@Transactional(readOnly = true)
 public List<AppointmentResponse> getAppointmentHistory(
         String patientEmail
 ) {
-    throw new UnsupportedOperationException("Not implemented yet");
+
+    return appointmentRepository
+
+            .appointmentHistory(
+                    patientEmail.trim().toLowerCase()
+            )
+
+            .stream()
+
+            .map(this::mapToResponse)
+
+            .toList();
+
 }
 
 
 
 @Override
+@Transactional(readOnly = true)
 public Page<AppointmentResponse> getAppointmentsByDate(
         LocalDate appointmentDate,
         Pageable pageable
 ) {
-    throw new UnsupportedOperationException("Not implemented yet");
+
+    return appointmentRepository
+
+            .findByAppointmentDate(
+                    appointmentDate,
+                    pageable
+            )
+
+            .map(this::mapToResponse);
+
 }
 
 
@@ -289,6 +311,52 @@ public DashboardResponse getDashboard() {
     );
 
 }
+@Override
+public List<AppointmentResponse> getAppointmentsByDoctorAndDate(
+        Long doctorId,
+        LocalDate appointmentDate
+) {
+
+    return appointmentRepository
+
+            .findDoctorSchedule(
+                    doctorId,
+                    appointmentDate
+            )
+
+            .stream()
+
+            .map(a -> AppointmentResponse.builder()
+
+                    .id(a.getId())
+
+                    .doctorName(a.getDoctor().getName())
+
+                    .specialization(
+                            a.getDoctor().getSpecialization().name()
+                    )
+
+                    .patientName(a.getPatientName())
+
+                    .patientEmail(a.getPatientEmail())
+
+                    .patientPhone(a.getPatientPhone())
+
+                    .reason(a.getReason())
+
+                    .appointmentDate(a.getAppointmentDate())
+
+                    .startTime(a.getStartTime())
+
+                    .endTime(a.getEndTime())
+
+                    .status(a.getStatus())
+
+                    .build())
+
+            .toList();
+
+}
         @Override
 public List<DoctorReportResponse> specializationWiseReport() {
 
@@ -394,12 +462,33 @@ public List<DoctorReportResponse> specializationWiseReport() {
 
     }
         @Override
-        public Page<AppointmentResponse> getAppointmentsByDoctor(
-                Long doctorId,
-                Pageable pageable
-        ) {
-        throw new UnsupportedOperationException("Not implemented yet");
-        }
+@Transactional(readOnly = true)
+public Page<AppointmentResponse> getAppointmentsByDoctor(
+        Long doctorId,
+        Pageable pageable
+) {
+
+    Doctor doctor = doctorRepository
+
+            .findById(doctorId)
+
+            .orElseThrow(() ->
+
+                    new DoctorNotFoundException(
+                            "Doctor not found."
+                    )
+            );
+
+    return appointmentRepository
+
+            .findByDoctor(
+                    doctor,
+                    pageable
+            )
+
+            .map(this::mapToResponse);
+
+}
 
 }
 

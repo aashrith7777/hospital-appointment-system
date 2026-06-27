@@ -1,63 +1,71 @@
-import type{ Doctor } from "../../types/doctor";
 import { Link } from "react-router-dom";
+import type { Doctor } from "../../types/doctor";
 
 interface Props {
     doctor: Doctor;
 }
 
 const DoctorCard = ({ doctor }: Props) => {
-
     return (
+        <div className="doctor-card">
 
-        <div className="card shadow border-0 h-100">
+            <div className="doctor-image">
 
-            <img
-                src={`https://ui-avatars.com/api/?name=${doctor.name}&background=005BAB&color=fff`}
-                className="card-img-top"
-                alt={doctor.name}
-            />
+                <img
+                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(
+                        doctor.name
+                    )}&background=005BAC&color=ffffff&size=512`}
+                    alt={doctor.name}
+                />
 
-            <div className="card-body">
-
-                <h5>{doctor.name}</h5>
-
-                <p className="text-primary">
-
-                    {doctor.specialization}
-
-                </p>
-
-                <p>
-
-                    {doctor.qualification}
-
-                </p>
-
-                <p>
-
-                    {doctor.experience} Years Experience
-
-                </p>
+                <span className="available">
+                    Available
+                </span>
 
             </div>
 
-            <div className="card-footer bg-white border-0">
+            <div className="doctor-content">
 
-                <Link
-                    className="btn btn-primary w-100"
-                    to={`/doctor/${doctor.id}`}
-                >
+    <h4>{doctor.name}</h4>
 
-                    View Profile
+    <p className="specialization">
 
-                </Link>
+        {doctor.specialization}
 
-            </div>
+    </p>
+
+    <p>
+
+        {doctor.qualification}
+
+    </p>
+
+    <div className="experience">
+
+        ⭐ {doctor.experience}+ Years Experience
+
+    </div>
+
+    <div className="doctor-buttons">
+
+        <Link
+
+            to={`/doctor/${doctor.id}`}
+
+            className="secondary-btn"
+
+        >
+
+            View Profile →
+
+        </Link>
+
+    </div>
+
+</div>
 
         </div>
-
     );
-
 };
 
 export default DoctorCard;

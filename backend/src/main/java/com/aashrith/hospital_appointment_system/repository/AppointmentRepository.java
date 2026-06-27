@@ -23,7 +23,7 @@ public interface AppointmentRepository
     List<Appointment> findByPatientEmail(
             String patientEmail
     );
-
+    List<Appointment> findByDoctorId(Long doctorId);
     List<Appointment> findByPatientEmailOrderByAppointmentDateDescStartTimeDesc(
             String patientEmail
     );

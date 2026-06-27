@@ -1,22 +1,58 @@
+/* ======================================
+        HOSPITAL STATS
+====================================== */
+
 .hospital-stats{
 
-    background:white;
+    position:relative;
 
-    padding:70px 0;
+    background:linear-gradient(180deg,#FFFFFF 0%,#F8FBFE 100%);
+
+    padding:100px 0;
 
 }
 
 .stat-card{
 
+    position:relative;
+
+    overflow:hidden;
+
+    background:#FFFFFF;
+
+    border:1px solid #EEF2F7;
+
+    border-radius:24px;
+
+    padding:45px 30px;
+
     text-align:center;
 
-    padding:35px;
+    transition:.35s;
 
-    border-radius:22px;
+    box-shadow:0 10px 28px rgba(15,23,42,.06);
 
-    background:white;
+    height:100%;
 
-    box-shadow:var(--shadow-sm);
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(90deg,#0F6CBD,#22C1F1);
+
+    transform:scaleX(0);
 
     transition:.35s;
 
@@ -24,42 +60,116 @@
 
 .stat-card:hover{
 
-    transform:translateY(-10px);
+    transform:translateY(-12px);
 
-    box-shadow:var(--shadow-lg);
+    box-shadow:0 22px 55px rgba(15,23,42,.14);
 
 }
+
+.stat-card:hover::before{
+
+    transform:scaleX(1);
+
+}
+
+/* ================= ICON ================= */
 
 .stat-icon{
 
-    width:85px;
+    width:90px;
 
-    height:85px;
+    height:90px;
 
-    border-radius:50%;
-
-    margin:auto;
-
-    margin-bottom:20px;
+    margin:0 auto 24px;
 
     display:flex;
 
-    justify-content:center;
-
     align-items:center;
 
-    background:var(--primary-light);
+    justify-content:center;
 
-    color:var(--primary-color);
+    border-radius:22px;
 
-    font-size:34px;
+    background:linear-gradient(135deg,#EAF5FF,#F6FBFF);
+
+    color:#0F6CBD;
+
+    font-size:38px;
+
+    transition:.35s;
 
 }
 
+.stat-card:hover .stat-icon{
+
+    background:linear-gradient(135deg,#0F6CBD,#2196F3);
+
+    color:#FFFFFF;
+
+    transform:rotate(-5deg) scale(1.08);
+
+}
+
+/* ================= NUMBER ================= */
+
 .stat-card h2{
 
-    color:var(--primary-color);
+    font-size:42px;
 
-    margin-bottom:10px;
+    font-weight:800;
+
+    color:#0F172A;
+
+    margin-bottom:12px;
+
+    letter-spacing:-1px;
+
+}
+
+/* ================= LABEL ================= */
+
+.stat-card p{
+
+    margin:0;
+
+    color:#64748B;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+    .hospital-stats{
+
+        padding:80px 0;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hospital-stats{
+
+        padding:60px 0;
+
+    }
+
+    .stat-card{
+
+        padding:35px 24px;
+
+    }
+
+    .stat-card h2{
+
+        font-size:34px;
+
+    }
 
 }

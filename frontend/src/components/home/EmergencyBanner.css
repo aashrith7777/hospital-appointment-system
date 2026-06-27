@@ -1,0 +1,51 @@
+.emergency-banner{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary-color),
+        #0A78D1
+    );
+
+    color:white;
+
+    padding:70px 0;
+
+}
+
+.emergency-banner h2{
+
+    color:white;
+
+    margin-bottom:12px;
+
+}
+
+.emergency-banner p{
+
+    color:#E2E8F0;
+
+}
+
+.emergency-icon{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:var(--primary-color);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:40px;
+
+    margin-right:25px;
+
+}

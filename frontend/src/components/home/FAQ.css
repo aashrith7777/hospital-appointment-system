@@ -1,0 +1,43 @@
+.faq-section{
+
+    background:white;
+
+}
+
+.accordion-item{
+
+    border:none;
+
+    margin-bottom:18px;
+
+    border-radius:18px !important;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.accordion-button{
+
+    padding:22px;
+
+    font-weight:600;
+
+}
+
+.accordion-button:not(.collapsed){
+
+    background:var(--primary-light);
+
+    color:var(--primary-color);
+
+}
+
+.accordion-body{
+
+    padding:22px;
+
+    color:var(--text-secondary);
+
+}

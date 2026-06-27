@@ -1,0 +1,227 @@
+/* ===============================
+   Buttons
+================================= */
+
+.primary-btn{
+
+    background:var(--primary-color);
+
+    color:#fff;
+
+    border:none;
+
+    padding:14px 34px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.primary-btn:hover{
+
+    background:var(--primary-dark);
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.secondary-btn{
+
+    background:#fff;
+
+    color:var(--primary-color);
+
+    border:2px solid var(--primary-color);
+
+    padding:14px 34px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.secondary-btn:hover{
+
+    background:var(--primary-light);
+
+}
+
+/* ===============================
+   Cards
+================================= */
+
+.app-card{
+
+    background:#fff;
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition);
+
+    overflow:hidden;
+
+    border:1px solid var(--border-color);
+
+}
+
+.app-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ===============================
+   Section Titles
+================================= */
+
+.section-header{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+.section-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:var(--text-primary);
+
+}
+
+.section-subtitle{
+
+    font-size:18px;
+
+    color:var(--text-secondary);
+
+    margin-top:12px;
+
+}
+
+/* ===============================
+   Forms
+================================= */
+
+.form-control,
+.form-select{
+
+    border-radius:14px;
+
+    border:1px solid var(--border-color);
+
+    min-height:52px;
+
+    box-shadow:none;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:var(--primary-color);
+
+    box-shadow:0 0 0 .2rem rgba(0,91,172,.15);
+
+}
+
+/* ===============================
+   Badges
+================================= */
+
+.status-booked{
+
+    background:#EAF5FF;
+
+    color:var(--primary-color);
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.status-completed{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.status-cancelled{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.status-no-show{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+/* ===============================
+   Images
+================================= */
+
+.round-image{
+
+    width:120px;
+
+    height:120px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+}

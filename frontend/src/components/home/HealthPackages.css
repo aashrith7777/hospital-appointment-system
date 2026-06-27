@@ -1,0 +1,117 @@
+.packages-section{
+
+    background:#ffffff;
+
+}
+
+.package-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:40px;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:.35s;
+
+    height:100%;
+
+    position:relative;
+
+    border:2px solid transparent;
+
+}
+
+.package-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.featured{
+
+    border:2px solid var(--primary-color);
+
+    transform:scale(1.03);
+
+}
+
+.popular-badge{
+
+    position:absolute;
+
+    top:-16px;
+
+    right:25px;
+
+    background:var(--primary-color);
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.package-card h3{
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.package-card h1{
+
+    color:var(--primary-color);
+
+    font-size:52px;
+
+    margin-bottom:30px;
+
+}
+
+.package-card ul{
+
+    margin-bottom:35px;
+
+    padding:0;
+
+}
+
+.package-card li{
+
+    list-style:none;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+    color:var(--text-secondary);
+
+}
+
+.package-card svg{
+
+    color:#16A34A;
+
+    font-size:18px;
+
+}

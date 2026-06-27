@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    background: var(--background-color);
+
+    color: var(--text-primary);
+
+    overflow-x: hidden;
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+ul {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+img {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+button {
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+}
+
+input,
+select,
+textarea {
+
+    font-family: inherit;
+
+}
+
+section {
+
+    padding: 90px 0;
+
+}
+
+.container {
+
+    max-width: 1320px !important;
+
+}
+
+h1 {
+
+    font-size: 56px;
+
+    font-weight: 700;
+
+    color: var(--text-primary);
+
+}
+
+h2 {
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+}
+
+h3 {
+
+    font-size: 32px;
+
+    font-weight: 600;
+
+}
+
+h4 {
+
+    font-size: 24px;
+
+    font-weight: 600;
+
+}
+
+p {
+
+    color: var(--text-secondary);
+
+    line-height: 1.7;
+
+    margin-bottom: 0;
+
+}
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #EDF2F7;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: var(--primary-color);
+
+    border-radius: 50px;
+
+}
+
+::selection {
+
+    background: var(--primary-color);
+
+    color: white;
+
+}

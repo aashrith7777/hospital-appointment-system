@@ -1,0 +1,111 @@
+/* Fade Up */
+
+.fade-up{
+
+    animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(45px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Fade Left */
+
+.fade-left{
+
+    animation:fadeLeft .8s ease;
+
+}
+
+@keyframes fadeLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* Fade Right */
+
+.fade-right{
+
+    animation:fadeRight .8s ease;
+
+}
+
+@keyframes fadeRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* Zoom */
+
+.zoom{
+
+    transition:.35s;
+
+}
+
+.zoom:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* Card Lift */
+
+.lift{
+
+    transition:.35s;
+
+}
+
+.lift:hover{
+
+    transform:translateY(-10px);
+
+}

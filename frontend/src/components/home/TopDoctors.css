@@ -1,0 +1,131 @@
+.top-doctors{
+
+    background:#ffffff;
+
+}
+
+.section-tag{
+
+    display:inline-block;
+
+    padding:8px 20px;
+
+    background:#EAF5FF;
+
+    color:var(--primary-color);
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+}
+
+.doctor-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.doctor-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.doctor-image{
+
+    position:relative;
+
+}
+
+.doctor-image img{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:cover;
+
+}
+
+.available{
+
+    position:absolute;
+
+    top:18px;
+
+    right:18px;
+
+    background:#16A34A;
+
+    color:white;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.doctor-content{
+
+    padding:25px;
+
+}
+
+.doctor-content h4{
+
+    margin-bottom:8px;
+
+}
+
+.specialization{
+
+    color:var(--primary-color);
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+}
+
+.experience{
+
+    margin:18px 0;
+
+    font-weight:600;
+
+    color:#475569;
+
+}
+
+.doctor-buttons{
+
+    margin-top:20px;
+
+}
+
+.doctor-buttons .secondary-btn{
+
+    display:block;
+
+    text-align:center;
+
+}

@@ -1,0 +1,100 @@
+/* Laptop */
+
+@media(max-width:1200px){
+
+    h1{
+
+        font-size:48px;
+
+    }
+
+}
+
+/* Tablet */
+
+@media(max-width:992px){
+
+    section{
+
+        padding:70px 0;
+
+    }
+
+    h1{
+
+        font-size:42px;
+
+    }
+
+    h2{
+
+        font-size:34px;
+
+    }
+
+    .section-title{
+
+        font-size:34px;
+
+    }
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    section{
+
+        padding:60px 0;
+
+    }
+
+    h1{
+
+        font-size:34px;
+
+    }
+
+    h2{
+
+        font-size:28px;
+
+    }
+
+    h3{
+
+        font-size:22px;
+
+    }
+
+    .section-title{
+
+        font-size:28px;
+
+    }
+
+    .primary-btn,
+    .secondary-btn{
+
+        width:100%;
+
+        margin-top:10px;
+
+    }
+
+}
+
+/* Small Mobile */
+
+@media(max-width:576px){
+
+    .container{
+
+        padding-left:18px;
+
+        padding-right:18px;
+
+    }
+
+}

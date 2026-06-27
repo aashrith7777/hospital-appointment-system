@@ -1,0 +1,199 @@
+.hospital-navbar{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+    background:rgba(255,255,255,.94);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+
+}
+
+.navbar-wrapper{
+
+    height:84px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    color:inherit;
+
+}
+
+.brand:hover{
+
+    color:inherit;
+
+}
+
+.brand-logo{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary-color),
+
+        #0A78D1
+
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:32px;
+
+    font-weight:700;
+
+    box-shadow:var(--shadow-md);
+
+}
+
+.brand h3{
+
+    margin:0;
+
+    color:var(--primary-color);
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.brand small{
+
+    color:var(--text-secondary);
+
+}
+
+.nav-menu{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:40px;
+
+}
+
+.nav-menu a{
+
+    color:var(--text-primary);
+
+    font-weight:500;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+.nav-menu a:hover{
+
+    color:var(--primary-color);
+
+}
+
+.active-link{
+
+    color:var(--primary-color)!important;
+
+    font-weight:600;
+
+}
+
+.active-link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:100%;
+
+    height:3px;
+
+    border-radius:20px;
+
+    background:var(--primary-color);
+
+}
+
+.appointment-button{
+
+    background:linear-gradient(
+
+        135deg,
+
+        var(--primary-color),
+
+        #0A78D1
+
+    );
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.appointment-button:hover{
+
+    transform:translateY(-3px);
+
+    color:white;
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+@media(max-width:992px){
+
+    .nav-menu{
+
+        display:none;
+
+    }
+
+}

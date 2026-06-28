@@ -355,7 +355,6 @@ Install
 * Node.js
 * npm
 * Git
-* Apache Tomcat 11 (for WAR deployment)
 
 ---
 
@@ -407,31 +406,21 @@ http://localhost:5173
 
 ---
 
-# WAR Deployment (Tomcat 11)
+## WAR Deployment
 
-Build WAR
+The project is configured using Maven and can be packaged as a WAR by setting the packaging type to `war` in the `pom.xml`.
 
-```
+To build the application:
+
+```bash
+cd backend
 mvn clean package
 ```
 
-WAR file is generated inside
+The generated build artifact will be created in the `target/` directory.
 
-```
-backend/target/
-```
+The application has been developed and tested primarily using the embedded Spring Boot server (`mvn spring-boot:run`). Deployment to an external Apache Tomcat 11 server can be performed after completing the standard Spring Boot WAR configuration (`SpringBootServletInitializer` and Tomcat configuration).
 
-Copy the generated WAR file into
-
-```
-apache-tomcat-11/webapps/
-```
-
-Start Tomcat.
-
-Access the application through the deployed context path.
-
----
 
 # Seed Data
 
@@ -473,6 +462,8 @@ New users can also register through the application and are stored in the config
 
 Given additional time, I would consider adding:
 
+* Complete and verify deployment on Apache Tomcat 11
+* Add CI/CD pipeline for automated build and deployment
 * Appointment rescheduling UI
 * Dashboard analytics and charts
 * Pagination
